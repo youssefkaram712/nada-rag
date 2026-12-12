@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مستشفى الندى | مدينة نصر</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 3C16 3 6 14 6 20a10 10 0 0 0 20 0C26 14 16 3 16 3z%27 fill=%27%231F7A6D%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dew: #F2F7F5;
+    --mist: #DDEBE5;
+    --pine: #12332C;
+    --pine-soft: #4A6B62;
+    --leaf: #1F7A6D;
+    --leaf-deep: #155C52;
+    --alarm: #B83A2B;
+    --paper: #FFFFFF;
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+    background: var(--dew); color: var(--pine);
+    font-size: 17px; line-height: 1.75;
+  }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
+  .wrap { max-width: 1180px; margin-inline: auto; padding-inline: 32px; }
+  .kufi { font-family: "Reem Kufi", sans-serif; }
+  section { scroll-margin-top: 90px; }
+  h2.title { font-family: "Reem Kufi", sans-serif; font-weight: 500; font-size: clamp(32px, 4vw, 44px); line-height: 1.2; }
+  .lead { color: var(--pine-soft); font-size: 19px; max-width: 52ch; margin-top: 12px; }
+
+  /* ---------- حركة الظهور ---------- */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0s); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---------- الهيدر ---------- */
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(242, 247, 245, .86);
+    backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s, box-shadow .3s;
+  }
+  header.scrolled { border-color: var(--mist); box-shadow: 0 6px 24px rgba(18,51,44,.06); }
+  .bar { display: flex; align-items: center; gap: 36px; height: 80px; transition: height .3s var(--ease); }
+  header.scrolled .bar { height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .drop { width: 18px; height: 18px; background: var(--leaf); border-radius: 50% 0 50% 50%; transform: rotate(-45deg); display: inline-block; flex: none; }
+  .logo span { font-family: "Reem Kufi", sans-serif; font-weight: 700; font-size: 24px; }
+  nav { display: flex; gap: 28px; }
+  nav a { text-decoration: none; color: var(--pine-soft); font-weight: 500; position: relative; }
+  nav a::after { content: ""; position: absolute; inset-inline: 0; bottom: -4px; height: 2px; background: var(--leaf); transform: scaleX(0); transition: transform .3s var(--ease); }
+  nav a:hover { color: var(--pine); }
+  nav a:hover::after { transform: scaleX(1); }
+  .ask {
+    margin-inline-start: auto; display: flex; align-items: center; gap: 8px;
+    font: inherit; font-weight: 600; color: var(--leaf-deep); background: transparent;
+    border: 1px solid var(--leaf); border-radius: 999px; padding: 7px 16px; cursor: pointer;
+  }
+  .ask .drop { width: 11px; height: 11px; }
+  .ask:hover { background: var(--mist); }
+  .er { display: flex; align-items: center; gap: 10px;
+    background: var(--alarm); color: #fff; text-decoration: none;
+    padding: 8px 18px; border-radius: 999px; font-weight: 600;
+  }
+  .er b { font-size: 19px; letter-spacing: .5px; }
+
+  /* ---------- الهيرو ---------- */
+  .hero { padding: 56px 0 96px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .hero h1 { font-family: "Reem Kufi", sans-serif; font-weight: 700; font-size: clamp(46px, 6vw, 82px); line-height: 1.08; }
+  .hero p { margin-top: 22px; font-size: 20px; color: var(--pine-soft); max-width: 44ch; }
+  .actions { margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    font: inherit; font-weight: 600; font-size: 17px; padding: 14px 28px; border-radius: 12px;
+    cursor: pointer; text-decoration: none; border: 1px solid transparent;
+    transition: transform .2s var(--ease), background .2s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn.primary { background: var(--pine); color: #fff; }
+  .btn.primary:hover { background: var(--leaf-deep); }
+  .btn.ghost { background: transparent; color: var(--leaf-deep); border-color: var(--leaf); }
+  .btn.ghost:hover { background: var(--mist); }
+
+  .photo {
+    position: relative; aspect-ratio: 4 / 4.4;
+    border-radius: 200px 200px 24px 24px; overflow: hidden;
+    background: linear-gradient(160deg, var(--leaf) 0%, var(--pine) 100%);
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  @media (prefers-reduced-motion: no-preference) {
+    .photo img { animation: drift 22s ease-in-out infinite alternate; }
+    @keyframes drift { from { transform: scale(1.04); } to { transform: scale(1.14) translateX(-2%); } }
+  }
+  .hero-media { position: relative; }
+  .float {
+    position: absolute; background: var(--paper); border-radius: 16px;
+    padding: 14px 18px; box-shadow: 0 18px 40px rgba(18,51,44,.16);
+    display: flex; align-items: center; gap: 12px; font-size: 15px; line-height: 1.4;
+  }
+  .float b { display: block; font-size: 17px; }
+  .float.one { bottom: 40px; inset-inline-start: -40px; }
+  .float.two { top: 56px; inset-inline-end: -28px; }
+  .live { width: 12px; height: 12px; border-radius: 50%; background: #2DBE7E; position: relative; flex: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .live::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #2DBE7E; animation: ping 1.8s ease-out infinite; }
+    @keyframes ping { to { transform: scale(2.6); opacity: 0; } }
+    .float { animation: bob 6s ease-in-out infinite; }
+    .float.two { animation-delay: -3s; }
+    @keyframes bob { 50% { translate: 0 -8px; } }
+  }
+  .float .ic { width: 40px; height: 40px; border-radius: 12px; background: var(--mist); display: grid; place-items: center; color: var(--leaf-deep); flex: none; }
+
+  /* ---------- الأرقام ---------- */
+  .stats { background: var(--pine); color: #fff; padding: 56px 0; }
+  .stats ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .stats li { border-inline-start: 1px solid rgba(255,255,255,.18); padding-inline-start: 24px; }
+  .stats li:first-child { border: none; padding: 0; }
+  .stats .num { font-family: "Reem Kufi", sans-serif; font-size: 54px; line-height: 1.1; color: #9FE1CB; }
+  .stats .lbl { opacity: .8; }
+
+  /* ---------- العيادات ---------- */
+  .clinics { padding: 104px 0; }
+  .grid { margin-top: 44px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .clinic {
+    background: var(--paper); border: 1px solid var(--mist); border-radius: 18px; padding: 26px 22px;
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
+  }
+  .clinic:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(18,51,44,.10); border-color: var(--leaf); }
+  .clinic svg { width: 34px; height: 34px; color: var(--leaf); }
+  .clinic h3 { font-size: 20px; font-weight: 600; margin-top: 18px; }
+  .clinic p { color: var(--pine-soft); font-size: 15px; }
+
+  /* ---------- الحجز ---------- */
+  .book { padding: 104px 0; background: var(--paper); border-block: 1px solid var(--mist); }
+  .book .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 72px; align-items: start; }
+  .book .steps { margin-top: 36px; }
+  .steps { list-style: none; counter-reset: s; display: grid; gap: 28px; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: start; }
+  .steps li::before {
+    content: counter(s); font-family: "Reem Kufi", sans-serif; font-size: 24px;
+    width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--dew); border: 1px solid var(--mist); color: var(--leaf-deep);
+  }
+  .steps b { font-size: 19px; display: block; }
+  .steps span { color: var(--pine-soft); }
+  .insurance { margin-top: 40px; color: var(--pine-soft); font-size: 15px; }
+  .insurance div { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .insurance span { border: 1px solid var(--mist); border-radius: 999px; padding: 6px 16px; color: var(--pine); font-weight: 500; background: var(--dew); }
+
+  .bookform {
+    background: var(--dew); border: 1px solid var(--mist); border-radius: 24px;
+    padding: 32px; display: grid; gap: 16px;
+  }
+  .bookform h3 { font-family: "Reem Kufi", sans-serif; font-weight: 500; font-size: 26px; }
+  .bookform label { display: grid; gap: 6px; font-weight: 500; font-size: 15px; }
+  .bookform input, .bookform select {
+    font: inherit; font-size: 16px; color: var(--pine); background: var(--paper);
+    border: 1px solid var(--mist); border-radius: 12px; padding: 12px 14px; width: 100%;
+  }
+  .bookform input:focus, .bookform select:focus { border-color: var(--leaf); outline: none; box-shadow: 0 0 0 3px rgba(31,122,109,.15); }
+  .bookform .btn { width: 100%; margin-top: 4px; }
+  .bookform small { color: var(--pine-soft); text-align: center; }
+  .formerr { color: var(--alarm); font-size: 14px; min-height: 1em; }
+
+  /* ---------- الزيارة ---------- */
+  .visit { padding: 104px 0; }
+  .visit .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .hours { margin-top: 28px; width: 100%; border-collapse: collapse; }
+  .hours td { padding: 14px 0; border-bottom: 1px solid var(--mist); }
+  .hours td:last-child { text-align: left; font-weight: 600; }
+  .map { border-radius: 24px; overflow: hidden; border: 1px solid var(--mist); min-height: 380px; background: var(--mist); }
+  .map iframe { width: 100%; height: 100%; min-height: 380px; border: 0; display: block; }
+
+  footer { background: var(--pine); color: rgba(255,255,255,.75); padding: 56px 0 32px; font-size: 15px; }
+  footer .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+  footer h4 { color: #fff; font-size: 16px; margin-bottom: 10px; }
+  footer a { text-decoration: none; display: block; }
+  footer a:hover { color: #fff; }
+  footer .logo span { color: #fff; }
+  footer .copy { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); font-size: 14px; }
+
+  /* ---------- ندى ---------- */
+  .launcher {
+    position: fixed; bottom: 24px; inset-inline-end: 24px; z-index: 50;
+    display: flex; align-items: center; gap: 10px;
+    background: var(--leaf); color: #fff; border: none; cursor: pointer;
+    font: inherit; font-weight: 600; padding: 10px 20px 10px 10px; border-radius: 999px;
+    box-shadow: 0 10px 28px rgba(18,51,44,.3);
+    transition: transform .25s var(--ease);
+  }
+  .launcher:hover { transform: translateY(-3px); }
+  .face { width: 40px; height: 40px; border-radius: 50%; background: var(--paper); display: grid; place-items: center; flex: none; }
+  .face i { width: 14px; height: 14px; background: var(--leaf); border-radius: 50% 0 50% 50%; transform: rotate(-45deg); display: block; }
+  .launcher[aria-expanded="true"], .launcher[aria-expanded="true"] + .nudge { display: none; }
+  .nudge {
+    position: fixed; bottom: 34px; inset-inline-end: 200px; z-index: 50;
+    background: var(--paper); border: 1px solid var(--mist); border-radius: 16px 4px 16px 16px;
+    padding: 10px 16px; font-size: 15px; box-shadow: 0 10px 28px rgba(18,51,44,.14);
+    opacity: 0; transform: translateY(10px); pointer-events: none;
+    transition: opacity .4s var(--ease), transform .4s var(--ease);
+  }
+  .nudge.show { opacity: 1; transform: none; }
+
+  .panel {
+    position: fixed; bottom: 24px; inset-inline-end: 24px; z-index: 60;
+    width: 380px; height: min(600px, calc(100vh - 48px));
+    background: var(--dew); border-radius: 20px; box-shadow: 0 20px 56px rgba(18,51,44,.3);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .panel[hidden] { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .panel:not([hidden]) { animation: rise .3s var(--ease); transform-origin: bottom left; }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+  }
+  .panel-head { background: var(--pine); color: #fff; display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+  .panel-head .face { background: var(--leaf); }
+  .panel-head .face i { background: #fff; }
+  .who { line-height: 1.3; }
+  .who b { font-family: "Reem Kufi", sans-serif; font-size: 19px; font-weight: 500; }
+  .who small { display: block; font-size: 13px; opacity: .8; }
+  .who small::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #6FE3B5; margin-inline-end: 6px; vertical-align: middle; }
+  .close { margin-inline-start: auto; background: transparent; border: none; color: #fff; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 22px; line-height: 1; }
+  .close:hover { background: rgba(255,255,255,.12); }
+  .log { flex: 1; overflow-y: auto; padding: 18px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { max-width: 84%; padding: 9px 14px; white-space: pre-wrap; word-wrap: break-word; font-size: 15.5px; line-height: 1.7; }
+  @media (prefers-reduced-motion: no-preference) {
+    .msg { animation: pop .3s var(--ease); }
+    @keyframes pop { from { opacity: 0; transform: translateY(8px); } }
+  }
+  .msg.bot { align-self: flex-start; background: var(--paper); border: 1px solid var(--mist); border-radius: 4px 16px 16px 16px; }
+  .msg.user { align-self: flex-end; background: var(--leaf); color: #fff; border-radius: 16px 4px 16px 16px; }
+  .msg.error { border-color: var(--alarm); color: var(--alarm); }
+  .typing { display: inline-flex; gap: 5px; padding: 5px 0; }
+  .typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--leaf); opacity: .35; }
+  @media (prefers-reduced-motion: no-preference) {
+    .typing span { animation: blink 1.2s infinite; }
+    .typing span:nth-child(2) { animation-delay: .2s; }
+    .typing span:nth-child(3) { animation-delay: .4s; }
+    @keyframes blink { 50% { opacity: 1; } }
+  }
+  .suggest { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+  .suggest button { font: inherit; font-size: 13.5px; background: var(--paper); color: var(--leaf-deep); border: 1px solid var(--mist); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .suggest button:hover { border-color: var(--leaf); }
+  .composer { display: flex; align-items: flex-end; gap: 8px; padding: 10px 12px 14px; border-top: 1px solid var(--mist); }
+  .composer textarea { flex: 1; font: inherit; font-size: 15.5px; resize: none; border: none; background: var(--paper); border-radius: 22px; padding: 10px 16px; color: var(--pine); max-height: 120px; line-height: 1.6; }
+  .composer textarea::placeholder { color: var(--pine-soft); }
+  .attach { flex: none; width: 40px; height: 44px; border: none; background: transparent; color: var(--pine-soft); cursor: pointer; display: grid; place-items: center; border-radius: 50%; }
+  .attach:hover { color: var(--leaf-deep); background: var(--mist); }
+  .attach:disabled { opacity: .4; cursor: default; }
+  .attach svg { width: 22px; height: 22px; }
+  .msg.file { align-self: flex-end; background: var(--mist); color: var(--pine); border-radius: 16px 4px 16px 16px; font-weight: 500; }
+  .send { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--leaf); border: none; cursor: pointer; display: grid; place-items: center; transition: background .15s, transform .15s; }
+  .send:hover:not(:disabled) { background: var(--leaf-deep); }
+  .send:active:not(:disabled) { transform: scale(.92); }
+  .send:disabled { background: var(--pine-soft); opacity: .45; cursor: default; }
+  .send svg { width: 20px; height: 20px; transform: scaleX(-1); }
+
+  @media (max-width: 960px) {
+    nav { display: none; }
+    .wrap { padding-inline: 20px; }
+    .er span { display: none; }
+    .ask { padding: 6px 12px; font-size: 14px; }
+    .nudge { bottom: 92px; inset-inline-end: 24px; border-radius: 16px 16px 4px 16px; }
+    .hero .wrap, .book .wrap, .visit .wrap { grid-template-columns: 1fr; gap: 40px; }
+    .hero { padding-top: 28px; }
+    .photo { aspect-ratio: 4 / 3.4; border-radius: 120px 120px 20px 20px; }
+    .float.one { inset-inline-start: 12px; bottom: 16px; }
+    .float.two { inset-inline-end: 12px; top: 16px; }
+    .stats ul { grid-template-columns: repeat(2, 1fr); row-gap: 32px; }
+    .stats li:nth-child(3) { border: none; padding: 0; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    footer .cols { grid-template-columns: 1fr; }
+    .panel { inset: 0; width: 100%; height: 100%; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="wrap bar">
+    <a class="logo" href="#top"><i class="drop" aria-hidden="true"></i><span>مستشفى الندى</span></a>
+    <nav aria-label="القائمة">
+      <a href="#clinics">العيادات</a>
+      <a href="#book">الحجز</a>
+      <a href="#visit">المواعيد والعنوان</a>
+    </nav>
+    <button class="ask" type="button" data-open-nada><i class="drop" aria-hidden="true"></i>اسأل ندى</button>
+    <a class="er" href="tel:19555"><span>طوارئ</span><b>19555</b></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1 class="reveal">رعاية قريبة منك في مدينة نصر</h1>
+        <p class="reveal" style="--d:.12s">18 عيادة خارجية، وطوارئ شغالة 24 ساعة. ولو عندك سؤال عن المواعيد أو الأسعار أو التحاليل، ندى موجودة تجاوبك في أي وقت.</p>
+        <div class="actions reveal" style="--d:.24s">
+          <a class="btn primary" href="#book">احجز كشف</a>
+          <button class="btn ghost" type="button" data-open-nada>اسأل ندى</button>
+        </div>
+      </div>
+      <div class="hero-media reveal" style="--d:.18s">
+        <div class="photo"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=1200&q=80&auto=format&fit=crop" alt="دكتور في مستشفى الندى" onerror="this.remove()"></div>
+        <div class="float one"><span class="live" aria-hidden="true"></span><div><b>الطوارئ شغالة دلوقتي</b>مدخل شارع مكرم عبيد</div></div>
+        <div class="float two">
+          <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3l8 -8"/><path d="M20 12v6a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h9"/></svg></span>
+          <div><b>نتايج التحاليل</b>في نفس اليوم على الواتساب</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="المستشفى بالأرقام">
+    <div class="wrap">
+      <ul>
+        <li class="reveal"><div class="num" data-count="24">0</div><div class="lbl">ساعة طوارئ كل يوم</div></li>
+        <li class="reveal" style="--d:.1s"><div class="num" data-count="18">0</div><div class="lbl">عيادة خارجية</div></li>
+        <li class="reveal" style="--d:.2s"><div class="num" data-count="120">0</div><div class="lbl">سرير</div></li>
+        <li class="reveal" style="--d:.3s"><div class="num" data-count="2012" data-from="1990">0</div><div class="lbl">سنة التأسيس</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="clinics" id="clinics">
+    <div class="wrap">
+      <h2 class="title reveal">العيادات</h2>
+      <p class="lead reveal" style="--d:.08s">اختار التخصص، ولو محتاج تعرف المواعيد أو التفاصيل اسأل ندى.</p>
+      <div class="grid">
+        <article class="clinic reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5c-1.074 -.586 -2.583 -1.5 -4 -1.5c-2.1 0 -4 1.247 -4 5c0 4.899 1.056 8.41 2.671 10.537c.573 .756 1.97 .521 2.567 -.236c.398 -.505 .819 -1.439 1.262 -2.801c.292 -.771 .892 -1.504 1.5 -1.5c.602 0 1.21 .737 1.5 1.5c.443 1.362 .864 2.295 1.262 2.8c.597 .759 2 .993 2.567 .237c1.615 -2.127 2.671 -5.637 2.671 -10.537c0 -3.74 -1.908 -5 -4 -5c-1.423 0 -2.92 .911 -4 1.5z"/></svg><h3>الأسنان</h3><p>حشو وتنظيف وعلاج عصب</p></article>
+        <article class="clinic reveal" style="--d:.06s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h-1a2 2 0 0 0 -2 2v3.5a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0 -2 -2h-1"/><path d="M8 15a6 6 0 1 0 12 0v-3"/><path d="M11 3v2"/><path d="M6 3v2"/><path d="M20 10m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/></svg><h3>الباطنة</h3><p>متابعة السكر والضغط والهضم</p></article>
+        <article class="clinic reveal" style="--d:.12s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16c.69 .633 1.67 1 3 1s2.31 -.367 3 -1"/><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0 -20z"/><path d="M12 2c-1.5 1.5 -1.5 3.5 0 5"/></svg><h3>الأطفال</h3><p>كشف ومتابعة وتطعيمات</p></article>
+        <article class="clinic reveal" style="--d:.18s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"/><path d="M3 13h2l2 3l2 -6l1 3h3"/></svg><h3>القلب</h3><p>كشف ورسم قلب</p></article>
+        <article class="clinic reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1 -8 0v-1a4 4 0 0 1 4 -4z"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M12 12v3"/></svg><h3>النسا والتوليد</h3><p>متابعة الحمل والسونار</p></article>
+        <article class="clinic reveal" style="--d:.06s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21l3.5 -3.5"/><path d="M13 19l-2 -2"/><path d="M3 7l3.5 -3.5"/><path d="M5 5l2 2"/><path d="M7 9l8 8"/><path d="M9 7l8 8"/></svg><h3>العظام</h3><p>الكسور وآلام المفاصل</p></article>
+        <article class="clinic reveal" style="--d:.12s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1.5 3 -6 5 -6 10a6 6 0 0 0 12 0c0 -5 -4.5 -7 -6 -10z"/><path d="M10 14a2 2 0 0 0 2 2"/></svg><h3>الجلدية</h3><p>مشاكل البشرة والشعر</p></article>
+        <article class="clinic reveal" style="--d:.18s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 9h4"/><path d="M10 3v6l-4 11a1 1 0 0 0 1 1h10a1 1 0 0 0 1 -1l-4 -11v-6"/></svg><h3>الأشعة والتحاليل</h3><p>النتايج في نفس اليوم</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="wrap">
+      <div>
+        <h2 class="title reveal">احجز ميعادك</h2>
+        <p class="lead reveal" style="--d:.08s">الحجز بيتفتح قبل الميعاد بأسبوعين.</p>
+        <ol class="steps">
+          <li class="reveal"><div><b>اختار العيادة والميعاد</b><span>لو مش متأكد تروح لأنهي عيادة، اسأل ندى.</span></div></li>
+          <li class="reveal" style="--d:.1s"><div><b>ابعت طلب الحجز</b><span>من الفورم، وهيوصلنا على الواتساب ونأكد معاك الميعاد.</span></div></li>
+          <li class="reveal" style="--d:.2s"><div><b>تعالى قبل ميعادك بشوية</b><span>هات البطاقة وكارنيه التأمين. ولو اتأخرت أكتر من 15 دقيقة، ممكن الدور يروح عليك.</span></div></li>
+        </ol>
+        <div class="insurance reveal" style="--d:.16s">
+          متعاقدين مع شركات التأمين دي
+          <div><span>مصر للتأمين</span><span>أكسا</span><span>ميدنت</span><span>جلوب ميد</span></div>
+        </div>
+      </div>
+      <form class="bookform reveal" id="bookform" style="--d:.12s" novalidate>
+        <h3>طلب حجز</h3>
+        <label>الاسم<input name="name" required autocomplete="name"></label>
+        <label>رقم الموبايل<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></label>
+        <label>العيادة
+          <select name="clinic" required>
+            <option value="">اختار العيادة</option>
+            <option>الأسنان</option><option>الباطنة</option><option>الأطفال</option><option>القلب</option>
+            <option>النسا والتوليد</option><option>العظام</option><option>الجلدية</option><option>الأشعة والتحاليل</option>
+          </select>
+        </label>
+        <label>اليوم المناسب<input name="day" type="date" required></label>
+        <p class="formerr" id="formerr" role="alert"></p>
+        <button class="btn primary" type="submit">ابعت طلب الحجز على الواتساب</button>
+        <small>أو اتصل بينا على <a href="tel:19555">19555</a></small>
+      </form>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div>
+        <h2 class="title reveal">المواعيد والعنوان</h2>
+        <p class="lead reveal" style="--d:.08s">45 شارع عباس العقاد، مدينة نصر. الجراج ببلاش أول ساعتين.</p>
+        <table class="hours reveal" style="--d:.16s">
+          <tr><td>العيادات (السبت للخميس)</td><td>9 ص لـ 10 م</td></tr>
+          <tr><td>العيادات (الجمعة)</td><td>2 م لـ 10 م</td></tr>
+          <tr><td>الطوارئ والصيدلية</td><td>24 ساعة</td></tr>
+          <tr><td>المعمل</td><td>7 ص لـ 11 م</td></tr>
+          <tr><td>زيارة المرضى</td><td>12 ظ لـ 2 ظ، و6 م لـ 9 م</td></tr>
+        </table>
+      </div>
+      <div class="map reveal" style="--d:.12s">
+        <iframe title="خريطة مدينة نصر" loading="lazy"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=31.32%2C30.04%2C31.36%2C30.07&amp;layer=mapnik&amp;marker=30.0566%2C31.3412"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="#top"><i class="drop" aria-hidden="true"></i><span>مستشفى الندى</span></a>
+        <p style="margin-top:12px;max-width:36ch">مستشفى خاص في مدينة نصر من سنة 2012.</p>
+      </div>
+      <div><h4>تواصل</h4><a href="tel:19555">الخط الساخن 19555</a><a href="https://wa.me/201001234567">واتساب 01001234567</a></div>
+      <div><h4>الأقسام</h4><a href="#clinics">العيادات</a><a href="#book">الحجز</a><a href="#visit">المواعيد</a></div>
+    </div>
+    <div class="copy">© 2026 مستشفى الندى. موقع تجريبي لمشروع تعليمي.</div>
+  </div>
+</footer>
+
+<!-- ندى -->
+<button class="launcher" id="launcher" type="button" aria-expanded="false" aria-controls="panel">
+  <span class="face"><i></i></span>اسأل ندى
+</button>
+<div class="nudge" id="nudge" aria-hidden="true">محتاج مساعدة؟ أنا ندى 👋</div>
+
+<section class="panel" id="panel" hidden aria-label="شات ندى">
+  <div class="panel-head">
+    <span class="face"><i></i></span>
+    <div class="who"><b>ندى</b><small>مساعدة مستشفى الندى</small></div>
+    <button class="close" id="close" type="button" aria-label="اقفل الشات">×</button>
+  </div>
+  <div class="log" id="log" aria-live="polite">
+    <div class="msg bot">أهلاً بحضرتك في مستشفى الندى. أنا ندى، أقدر أساعد حضرتك في إيه؟</div>
+  </div>
+  <div class="suggest" id="suggest">
+    <button type="button">الكشف عند دكتور السنان بكام؟</button>
+    <button type="button">لازم أصوم قبل تحليل السكر؟</button>
+    <button type="button">بتقبلوا تأمين أكسا؟</button>
+  </div>
+  <form class="composer" id="form">
+    <button class="attach" id="attach" type="button" aria-label="ارفع ملف" title="ارفع ملف (PDF أو Word)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7l-6.5 6.5a1.5 1.5 0 0 0 3 3l6.5 -6.5a3 3 0 0 0 -6 -6l-6.5 6.5a4.5 4.5 0 0 0 9 9l6.5 -6.5"/></svg>
+    </button>
+    <input type="file" id="file" accept=".pdf,.docx,.md,.txt" hidden>
+    <textarea id="input" rows="1" placeholder="اكتب رسالة" aria-label="رسالتك"></textarea>
+    <button class="send" id="send" type="submit" aria-label="ابعت" disabled>
+      <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6l-.01 6.53L15 12 3.39 13.87z"/></svg>
+    </button>
+  </form>
+</section>
+
+<script>
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* الهيدر يصغر مع السكرول */
+  const header = document.getElementById("header");
+  addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 10), { passive: true });
+
+  /* العدادات */
+  function countUp(el) {
+    const to = +el.dataset.count, from = +(el.dataset.from || 0);
+    if (reduce) { el.textContent = to; return; }
+    const start = performance.now(), dur = 1400;
+    (function tick(now) {
+      const t = Math.min((now - start) / dur, 1), e = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(from + (to - from) * e);
+      if (t < 1) requestAnimationFrame(tick);
+    })(start);
+  }
+
+  /* ظهور العناصر مع السكرول */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add("in");
+      en.target.querySelectorAll("[data-count]").forEach(countUp);
+      io.unobserve(en.target);
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  /* فورم الحجز: بيفتح الواتساب برسالة جاهزة */
+  const bookform = document.getElementById("bookform");
+  const formerr = document.getElementById("formerr");
+  bookform.day.min = new Date().toISOString().slice(0, 10);
+  bookform.addEventListener("input", () => (formerr.textContent = ""));
+  bookform.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = bookform;
+    if (!f.name.value.trim()) return (formerr.textContent = "اكتب الاسم.");
+    if (!/^01[0125][0-9]{8}$/.test(f.phone.value.trim())) return (formerr.textContent = "اكتب رقم موبايل مصري صحيح، 11 رقم ويبدأ بـ 01.");
+    if (!f.clinic.value) return (formerr.textContent = "اختار العيادة.");
+    if (!f.day.value) return (formerr.textContent = "اختار اليوم.");
+    const msg = `طلب حجز من الموقع\nالاسم: ${f.name.value.trim()}\nالموبايل: ${f.phone.value.trim()}\nالعيادة: ${f.clinic.value}\nاليوم: ${f.day.value}`;
+    window.open("https://wa.me/201001234567?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  });
+
+  /* ندى */
+  const launcher = document.getElementById("launcher");
+  const nudge = document.getElementById("nudge");
+  const panel = document.getElementById("panel");
+  const closeBtn = document.getElementById("close");
+  const log = document.getElementById("log");
+  const form = document.getElementById("form");
+  const input = document.getElementById("input");
+  const send = document.getElementById("send");
+  const suggest = document.getElementById("suggest");
+  const history = [];
+  let busy = false;
+  // رقم خاص بالمحادثة دي: ملفات المريض بتتربط بيه، ومحدش تاني يقدر يوصلها
+  const sessionId = crypto.randomUUID();
+  // لما المريض يقفل الصفحة، نقول للسيرفر يمسح ملفاته
+  addEventListener("pagehide", () => {
+    navigator.sendBeacon("/api/end", new Blob([JSON.stringify({ session_id: sessionId })], { type: "application/json" }));
+  });
+
+  const nudgeTimer = setTimeout(() => {
+    nudge.classList.add("show");
+    setTimeout(() => nudge.classList.remove("show"), 6000);
+  }, 3500);
+
+  function openNada() {
+    clearTimeout(nudgeTimer); nudge.classList.remove("show");
+    panel.hidden = false; launcher.setAttribute("aria-expanded", "true"); input.focus();
+  }
+  function closeNada() { panel.hidden = true; launcher.setAttribute("aria-expanded", "false"); launcher.focus(); }
+  launcher.addEventListener("click", openNada);
+  closeBtn.addEventListener("click", closeNada);
+  document.querySelectorAll("[data-open-nada]").forEach((el) => el.addEventListener("click", (e) => { e.preventDefault(); openNada(); }));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) closeNada(); });
+
+  function refreshSend() { send.disabled = busy || !input.value.trim(); }
+  input.addEventListener("input", () => { refreshSend(); input.style.height = "auto"; input.style.height = input.scrollHeight + "px"; });
+
+  function addMessage(text, who) {
+    const div = document.createElement("div");
+    div.className = "msg " + who; div.textContent = text;
+    log.appendChild(div); log.scrollTop = log.scrollHeight;
+    return div;
+  }
+
+  async function ask(message) {
+    if (suggest.isConnected) suggest.remove();
+    addMessage(message, "user");
+    busy = true; refreshSend();
+    const waiting = addMessage("", "bot");
+    waiting.innerHTML = '<span class="typing"><span></span><span></span><span></span></span>';
+    try {
+      const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message, history, session_id: sessionId }) });
+      if (!res.ok) throw new Error();
+      const data = await res.json();
+      waiting.textContent = data.reply.trim();
+      history.push({ role: "user", text: message }, { role: "model", text: data.reply });
+    } catch {
+      waiting.classList.add("error");
+      waiting.textContent = "الرسالة موصلتش. اتأكد إن السيرفر شغّال وجرب تاني.";
+    } finally {
+      busy = false; refreshSend(); input.focus(); log.scrollTop = log.scrollHeight;
+    }
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const message = input.value.trim();
+    if (!message || busy) return;
+    input.value = ""; input.style.height = "auto"; refreshSend();
+    ask(message);
+  });
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+  suggest.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => ask(b.textContent)));
+
+  /* رفع الملفات */
+  const attach = document.getElementById("attach");
+  const fileInput = document.getElementById("file");
+  attach.addEventListener("click", () => fileInput.click());
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files[0];
+    fileInput.value = "";
+    if (!file) return;
+    if (suggest.isConnected) suggest.remove();
+    addMessage("📎 " + file.name, "file");
+    busy = true; refreshSend(); attach.disabled = true;
+    const waiting = addMessage("بقرا الملف...", "bot");
+    try {
+      const body = new FormData();
+      body.append("file", file);
+      body.append("session_id", sessionId);
+      const res = await fetch("/api/upload", { method: "POST", body });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "حصلت مشكلة وأنا بقرا الملف.");
+      waiting.textContent = `خلاص قريت "${data.filename}". اسألني فيه أي حاجة. الملف ده محدش يشوفه غيرك، وهيتمسح لما تقفل الصفحة.`;
+    } catch (err) {
+      waiting.classList.add("error");
+      waiting.textContent = err.message;
+    } finally {
+      busy = false; refreshSend(); attach.disabled = false; input.focus();
+    }
+  });
+</script>
+</body>
+</html>

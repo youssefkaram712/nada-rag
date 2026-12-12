@@ -1,0 +1,11 @@
+# البيئة والمكتبات (بتتعمل تاني بـ pip install -r requirements.txt)
+.venv/
+.pip_tmp/
+__pycache__/
+
+# الداتا اللي بتتعمل تاني بـ python ingest.py
+chroma_db/
+
+# ملفات تجارب ومفاتيح
+results.txt
+.env
