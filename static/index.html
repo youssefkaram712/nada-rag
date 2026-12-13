@@ -8,6 +8,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    let saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  })();
+</script>
 <style>
   :root {
     --dew: #F2F7F5;
@@ -19,7 +27,26 @@
     --alarm: #B83A2B;
     --paper: #FFFFFF;
     --ease: cubic-bezier(.2,.7,.2,1);
+    --deep: #12332C;            /* خلفيات غامقة: شريط الأرقام والفوتر وراس الشات */
+    --header-bg: rgba(242, 247, 245, .86);
+    --shadow: rgba(18, 51, 44, .16);
+    color-scheme: light;
   }
+  [data-theme="dark"] {
+    --dew: #0F1011;
+    --mist: #2A2C2E;
+    --pine: #ECEDEE;
+    --pine-soft: #A3A7AB;
+    --leaf: #2E9C8C;
+    --leaf-deep: #7FD6C5;
+    --alarm: #D2503F;
+    --paper: #18191B;
+    --deep: #070708;
+    --header-bg: rgba(15, 16, 17, .86);
+    --shadow: rgba(0, 0, 0, .45);
+    color-scheme: dark;
+  }
+  body, header, .clinic, .book, .panel, .bookform, .msg.bot, .float { transition: background-color .35s, border-color .35s, color .35s; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
@@ -29,6 +56,8 @@
   }
   a { color: inherit; }
   img { display: block; max-width: 100%; }
+  .skip { position: absolute; inset-inline-start: 16px; top: -60px; z-index: 100; background: var(--deep); color: #fff; padding: 10px 16px; border-radius: 10px; text-decoration: none; }
+  .skip:focus { top: 12px; }
   :focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
   .wrap { max-width: 1180px; margin-inline: auto; padding-inline: 32px; }
   .kufi { font-family: "Reem Kufi", sans-serif; }
@@ -47,7 +76,7 @@
   /* ---------- الهيدر ---------- */
   header {
     position: sticky; top: 0; z-index: 40;
-    background: rgba(242, 247, 245, .86);
+    background: var(--header-bg);
     backdrop-filter: saturate(1.4) blur(12px);
     border-bottom: 1px solid transparent;
     transition: border-color .3s, box-shadow .3s;
@@ -66,13 +95,22 @@
   .ask {
     margin-inline-start: auto; display: flex; align-items: center; gap: 8px;
     font: inherit; font-weight: 600; color: var(--leaf-deep); background: transparent;
-    border: 1px solid var(--leaf); border-radius: 999px; padding: 7px 16px; cursor: pointer;
+    border: 1px solid var(--leaf); border-radius: 10px; padding: 7px 16px; cursor: pointer;
   }
   .ask .drop { width: 11px; height: 11px; }
   .ask:hover { background: var(--mist); }
+  .theme {
+    width: 40px; height: 40px; border-radius: 50%; flex: none;
+    border: 1px solid var(--mist); background: var(--paper); color: var(--pine);
+    display: grid; place-items: center; cursor: pointer;
+  }
+  .theme:hover { border-color: var(--leaf); }
+  .theme svg { width: 20px; height: 20px; }
+  .theme .moon, [data-theme="dark"] .theme .sun { display: none; }
+  [data-theme="dark"] .theme .moon { display: block; }
   .er { display: flex; align-items: center; gap: 10px;
     background: var(--alarm); color: #fff; text-decoration: none;
-    padding: 8px 18px; border-radius: 999px; font-weight: 600;
+    padding: 8px 18px; border-radius: 10px; font-weight: 600;
   }
   .er b { font-size: 19px; letter-spacing: .5px; }
 
@@ -88,19 +126,20 @@
     transition: transform .2s var(--ease), background .2s;
   }
   .btn:active { transform: scale(.97); }
-  .btn.primary { background: var(--pine); color: #fff; }
-  .btn.primary:hover { background: var(--leaf-deep); }
+  .btn:disabled { opacity: .5; cursor: default; transform: none; }
+  .btn.primary { background: var(--deep); color: #fff; }
+  [data-theme="dark"] .btn.primary { background: var(--leaf); }
+  .btn.primary:hover { background: var(--leaf-deep); color: var(--deep); }
   .btn.ghost { background: transparent; color: var(--leaf-deep); border-color: var(--leaf); }
   .btn.ghost:hover { background: var(--mist); }
 
   .photo {
     position: relative; aspect-ratio: 4 / 4.4;
     border-radius: 200px 200px 24px 24px; overflow: hidden;
-    background: linear-gradient(160deg, var(--leaf) 0%, var(--pine) 100%);
+    background: linear-gradient(160deg, var(--leaf) 0%, var(--deep) 100%);
   }
   .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
   @media (prefers-reduced-motion: no-preference) {
-    .photo img { animation: drift 22s ease-in-out infinite alternate; }
     @keyframes drift { from { transform: scale(1.04); } to { transform: scale(1.14) translateX(-2%); } }
   }
   .hero-media { position: relative; }
@@ -116,18 +155,17 @@
   @media (prefers-reduced-motion: no-preference) {
     .live::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #2DBE7E; animation: ping 1.8s ease-out infinite; }
     @keyframes ping { to { transform: scale(2.6); opacity: 0; } }
-    .float { animation: bob 6s ease-in-out infinite; }
     .float.two { animation-delay: -3s; }
     @keyframes bob { 50% { translate: 0 -8px; } }
   }
   .float .ic { width: 40px; height: 40px; border-radius: 12px; background: var(--mist); display: grid; place-items: center; color: var(--leaf-deep); flex: none; }
 
   /* ---------- الأرقام ---------- */
-  .stats { background: var(--pine); color: #fff; padding: 56px 0; }
+  .stats { background: var(--deep); color: #fff; padding: 56px 0; }
   .stats ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
   .stats li { border-inline-start: 1px solid rgba(255,255,255,.18); padding-inline-start: 24px; }
   .stats li:first-child { border: none; padding: 0; }
-  .stats .num { font-family: "Reem Kufi", sans-serif; font-size: 54px; line-height: 1.1; color: #9FE1CB; }
+  .stats .num { font-variant-numeric: tabular-nums; font-family: "Reem Kufi", sans-serif; font-size: 54px; line-height: 1.1; color: #9FE1CB; }
   .stats .lbl { opacity: .8; }
 
   /* ---------- العيادات ---------- */
@@ -135,9 +173,9 @@
   .grid { margin-top: 44px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .clinic {
     background: var(--paper); border: 1px solid var(--mist); border-radius: 18px; padding: 26px 22px;
-    transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
+    transition: border-color .15s, background-color .15s;
   }
-  .clinic:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(18,51,44,.10); border-color: var(--leaf); }
+  .clinic:hover { border-color: var(--leaf); }
   .clinic svg { width: 34px; height: 34px; color: var(--leaf); }
   .clinic h3 { font-size: 20px; font-weight: 600; margin-top: 18px; }
   .clinic p { color: var(--pine-soft); font-size: 15px; }
@@ -157,7 +195,7 @@
   .steps span { color: var(--pine-soft); }
   .insurance { margin-top: 40px; color: var(--pine-soft); font-size: 15px; }
   .insurance div { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-  .insurance span { border: 1px solid var(--mist); border-radius: 999px; padding: 6px 16px; color: var(--pine); font-weight: 500; background: var(--dew); }
+  .insurance span { border: 1px solid var(--mist); border-radius: 10px; padding: 6px 16px; color: var(--pine); font-weight: 500; background: var(--dew); }
 
   .bookform {
     background: var(--dew); border: 1px solid var(--mist); border-radius: 24px;
@@ -179,11 +217,11 @@
   .visit .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
   .hours { margin-top: 28px; width: 100%; border-collapse: collapse; }
   .hours td { padding: 14px 0; border-bottom: 1px solid var(--mist); }
-  .hours td:last-child { text-align: left; font-weight: 600; }
+  .hours td:last-child { font-variant-numeric: tabular-nums; text-align: left; font-weight: 600; }
   .map { border-radius: 24px; overflow: hidden; border: 1px solid var(--mist); min-height: 380px; background: var(--mist); }
   .map iframe { width: 100%; height: 100%; min-height: 380px; border: 0; display: block; }
 
-  footer { background: var(--pine); color: rgba(255,255,255,.75); padding: 56px 0 32px; font-size: 15px; }
+  footer { background: var(--deep); color: rgba(255,255,255,.75); padding: 56px 0 32px; font-size: 15px; }
   footer .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
   footer h4 { color: #fff; font-size: 16px; margin-bottom: 10px; }
   footer a { text-decoration: none; display: block; }
@@ -224,7 +262,7 @@
     .panel:not([hidden]) { animation: rise .3s var(--ease); transform-origin: bottom left; }
     @keyframes rise { from { opacity: 0; transform: translateY(16px) scale(.96); } }
   }
-  .panel-head { background: var(--pine); color: #fff; display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+  .panel-head { background: var(--deep); color: #fff; display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
   .panel-head .face { background: var(--leaf); }
   .panel-head .face i { background: #fff; }
   .who { line-height: 1.3; }
@@ -251,7 +289,7 @@
     @keyframes blink { 50% { opacity: 1; } }
   }
   .suggest { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
-  .suggest button { font: inherit; font-size: 13.5px; background: var(--paper); color: var(--leaf-deep); border: 1px solid var(--mist); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .suggest button { font: inherit; font-size: 13.5px; background: var(--paper); color: var(--leaf-deep); border: 1px solid var(--mist); border-radius: 10px; padding: 4px 12px; cursor: pointer; }
   .suggest button:hover { border-color: var(--leaf); }
   .composer { display: flex; align-items: flex-end; gap: 8px; padding: 10px 12px 14px; border-top: 1px solid var(--mist); }
   .composer textarea { flex: 1; font: inherit; font-size: 15.5px; resize: none; border: none; background: var(--paper); border-radius: 22px; padding: 10px 16px; color: var(--pine); max-height: 120px; line-height: 1.6; }
@@ -287,6 +325,7 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#top">تخطّى للمحتوى</a>
 <header id="header">
   <div class="wrap bar">
     <a class="logo" href="#top"><i class="drop" aria-hidden="true"></i><span>مستشفى الندى</span></a>
@@ -296,6 +335,10 @@
       <a href="#visit">المواعيد والعنوان</a>
     </nav>
     <button class="ask" type="button" data-open-nada><i class="drop" aria-hidden="true"></i>اسأل ندى</button>
+    <button class="theme" id="theme" type="button" aria-label="غيّر للوضع الليلي">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9a9 9 0 1 1 -9 -9z"/></svg>
+    </button>
     <a class="er" href="tel:19555"><span>طوارئ</span><b>19555</b></a>
   </div>
 </header>
@@ -423,7 +466,7 @@
 <button class="launcher" id="launcher" type="button" aria-expanded="false" aria-controls="panel">
   <span class="face"><i></i></span>اسأل ندى
 </button>
-<div class="nudge" id="nudge" aria-hidden="true">محتاج مساعدة؟ أنا ندى 👋</div>
+<div class="nudge" id="nudge" aria-hidden="true">محتاج مساعدة؟ اسأل ندى</div>
 
 <section class="panel" id="panel" hidden aria-label="شات ندى">
   <div class="panel-head">
@@ -453,6 +496,20 @@
 
 <script>
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* الوضع الليلي والنهاري */
+  const themeBtn = document.getElementById("theme");
+  function syncThemeLabel() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    themeBtn.setAttribute("aria-label", dark ? "غيّر للوضع النهاري" : "غيّر للوضع الليلي");
+  }
+  syncThemeLabel();
+  themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    syncThemeLabel();
+  });
 
   /* الهيدر يصغر مع السكرول */
   const header = document.getElementById("header");
@@ -580,7 +637,7 @@
     fileInput.value = "";
     if (!file) return;
     if (suggest.isConnected) suggest.remove();
-    addMessage("📎 " + file.name, "file");
+    addMessage("ملف: " + file.name, "file");
     busy = true; refreshSend(); attach.disabled = true;
     const waiting = addMessage("بقرا الملف...", "bot");
     try {

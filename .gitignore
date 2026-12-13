@@ -1,11 +1,28 @@
-# البيئة والمكتبات (بتتعمل تاني بـ pip install -r requirements.txt)
+# Environment
 .venv/
 .pip_tmp/
 __pycache__/
+*.pyc
 
-# الداتا اللي بتتعمل تاني بـ python ingest.py
+# Rebuilt by `python ingest.py`
 chroma_db/
 
-# ملفات تجارب ومفاتيح
-results.txt
+# Local files and secrets
 .env
+eval_cache.json
+results.txt
+.hintrc
+test_files/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Old copies kept locally (the repo versions live in experiments/ and docs/)
+/step1.py
+/step2_eval.py
+/step3_chunking.py
+/step4_chat.py
+/nada_hospital.md

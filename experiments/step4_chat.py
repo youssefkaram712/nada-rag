@@ -4,7 +4,7 @@ from google.genai import types
 from sentence_transformers import SentenceTransformer
 
 # ---------- البحث ----------
-text = open("nada_hospital.md", encoding="utf-8").read()
+text = open("docs/nada_hospital.md", encoding="utf-8").read()
 sections = ["## " + s.strip() for s in text.split("\n## ")[1:]]
 
 embedder = SentenceTransformer("intfloat/multilingual-e5-base", device="cuda")

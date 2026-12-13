@@ -12,11 +12,20 @@ _converter = MarkItDown()
 
 
 def load_embedder():
-    # كارت الشاشة لو موجود، وإلا المعالج (مهم لما نرفع المشروع على سيرفر من غير GPU)
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    model = SentenceTransformer(EMBED_MODEL, device=device)
-    if device == "cuda":
-        model.half()
+    # بنحمّل على المعالج الأول، وبعدين نصغّره للنص وننقله للكارت.
+    # كده الكارت مبيحتاجش يشيل النسخة الكبيرة ولا لحظة.
+    model = SentenceTransformer(EMBED_MODEL, device="cpu")
+    if torch.cuda.is_available():
+        try:
+            model.half()
+            model.to("cuda")
+            print("🟢 الموديل شغّال على كارت الشاشة")
+        except torch.OutOfMemoryError:
+            # الكارت مليان (مثلاً السيرفر شغّال ومحمّل موديل): نكمّل على المعالج
+            torch.cuda.empty_cache()
+            model.float()
+            model.to("cpu")
+            print("🟡 كارت الشاشة مليان، الموديل شغّال على المعالج")
     return model
 
 
@@ -25,7 +34,8 @@ def file_to_text(path):
 
 
 def chunk_text(text, max_words=180, overlap=30):
-    """نقسّم على العناوين لو موجودة، والجزء الطويل نقسّمه كل 180 كلمة مع تداخل 30 كلمة."""
+    """نقسّم على العناوين لو موجودة، والجزء الطويل نقسّمه كل 180 كلمة مع تداخل 30 كلمة.
+    (جربنا كمان "كل سطر لوحده + العنوان"، ونزّل الامتحان من 93% لـ 77%، فرجعنا للأقسام.)"""
     parts = re.split(r"\n(?=#{1,3} )", text)
     chunks = []
     for part in parts:
@@ -41,3 +51,18 @@ def chunk_text(text, max_words=180, overlap=30):
             if i + max_words >= len(words):
                 break
     return chunks
+
+
+def normalize(text):
+    """نوحّد شكل الكلام العربي للبحث بالكلمات (BM25): بنشيل التشكيل و"ال" ونوحّد الألف والياء والتاء."""
+    text = re.sub(r"[\u064B-\u0652]", "", text)
+    text = re.sub("[إأآ]", "ا", text).replace("ى", "ي").replace("ة", "ه")
+    words = re.findall(r"\w+", text.lower())
+    result = []
+    for w in words:
+        for prefix in ("وال", "بال", "فال", "كال", "لل", "ال"):
+            if w.startswith(prefix) and len(w) - len(prefix) >= 2:
+                w = w[len(prefix):]
+                break
+        result.append(w)
+    return result

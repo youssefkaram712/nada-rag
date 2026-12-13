@@ -1,2 +1,15 @@
+# Core
+fastapi
+uvicorn
+python-multipart
+google-genai
+
+# Retrieval
 sentence-transformers
+torch
+chromadb
+rank-bm25
 numpy
+
+# Document parsing
+markitdown[pdf,docx]

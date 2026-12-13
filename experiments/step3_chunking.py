@@ -1,7 +1,7 @@
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
-text = open("nada_hospital.md", encoding="utf-8").read()
+text = open("docs/nada_hospital.md", encoding="utf-8").read()
 
 # طريقة 1: كل قسم chunk
 sections = ["## " + s.strip() for s in text.split("\n## ")[1:]]
