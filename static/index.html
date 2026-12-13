@@ -114,6 +114,14 @@
   }
   .er b { font-size: 19px; letter-spacing: .5px; }
 
+  /* ---------- الشريط العلوي ---------- */
+  .topbar { background: var(--deep); color: rgba(255,255,255,.78); font-size: 14px; }
+  .topbar .wrap { display: flex; align-items: center; gap: 28px; height: 38px; }
+  .topbar span { display: inline-flex; align-items: center; gap: 7px; }
+  .topbar svg { width: 15px; height: 15px; opacity: .8; }
+  .topbar a { text-decoration: none; color: #fff; }
+  .topbar .end { margin-inline-start: auto; }
+
   /* ---------- الهيرو ---------- */
   .hero { padding: 56px 0 96px; }
   .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
@@ -179,6 +187,33 @@
   .clinic svg { width: 34px; height: 34px; color: var(--leaf); }
   .clinic h3 { font-size: 20px; font-weight: 600; margin-top: 18px; }
   .clinic p { color: var(--pine-soft); font-size: 15px; }
+
+  /* ---------- الدكاترة ---------- */
+  .doctors { padding: 0 0 104px; }
+  .docs { margin-top: 44px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .doc {
+    background: var(--paper); border: 1px solid var(--mist); border-radius: 18px; padding: 22px;
+    display: grid; grid-template-rows: auto auto 1fr auto; gap: 4px;
+    transition: border-color .15s;
+  }
+  .doc:hover { border-color: var(--leaf); }
+  .avatar {
+    width: 64px; height: 64px; border-radius: 50%; margin-bottom: 14px;
+    display: grid; place-items: center; font-family: "Reem Kufi", sans-serif; font-size: 24px;
+    background: var(--mist); color: var(--leaf-deep);
+  }
+  .doc:nth-child(3n+2) .avatar { background: #E6EEF7; color: #2C5A8A; }
+  .doc:nth-child(3n) .avatar { background: #F5ECE3; color: #8A5A2C; }
+  [data-theme="dark"] .doc .avatar { background: var(--mist); color: var(--leaf-deep); }
+  .doc h3 { font-size: 18px; font-weight: 600; line-height: 1.4; }
+  .doc .spec { color: var(--leaf-deep); font-size: 15px; font-weight: 500; }
+  .doc .days { color: var(--pine-soft); font-size: 14px; line-height: 1.6; margin-top: 8px; }
+  .doc button {
+    margin-top: 16px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+    background: transparent; color: var(--leaf-deep); border: 1px solid var(--mist);
+    border-radius: 10px; padding: 7px 12px; text-align: center;
+  }
+  .doc button:hover { border-color: var(--leaf); background: var(--dew); }
 
   /* ---------- الحجز ---------- */
   .book { padding: 104px 0; background: var(--paper); border-block: 1px solid var(--mist); }
@@ -280,6 +315,12 @@
   .msg.bot { align-self: flex-start; background: var(--paper); border: 1px solid var(--mist); border-radius: 4px 16px 16px 16px; }
   .msg.user { align-self: flex-end; background: var(--leaf); color: #fff; border-radius: 16px 4px 16px 16px; }
   .msg.error { border-color: var(--alarm); color: var(--alarm); }
+  .msg time { display: block; font-size: 11px; line-height: 1; margin-top: 4px; opacity: .6; text-align: end; font-variant-numeric: tabular-nums; }
+  .msg.user time { text-align: start; }
+  .day-sep { align-self: center; font-size: 12px; color: var(--pine-soft); background: var(--mist); border-radius: 8px; padding: 2px 10px; }
+  .launcher { position: fixed; }
+  .launcher .dot { position: absolute; top: 6px; inset-inline-start: 38px; width: 12px; height: 12px; border-radius: 50%; background: var(--alarm); border: 2px solid var(--leaf); }
+  .launcher.seen .dot { display: none; }
   .typing { display: inline-flex; gap: 5px; padding: 5px 0; }
   .typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--leaf); opacity: .35; }
   @media (prefers-reduced-motion: no-preference) {
@@ -305,11 +346,18 @@
   .send:disabled { background: var(--pine-soft); opacity: .45; cursor: default; }
   .send svg { width: 20px; height: 20px; transform: scaleX(-1); }
 
+  @media (max-width: 560px) {
+    .docs { grid-template-columns: 1fr; }
+  }
   @media (max-width: 960px) {
     nav { display: none; }
     .wrap { padding-inline: 20px; }
     .er span { display: none; }
-    .ask { padding: 6px 12px; font-size: 14px; }
+    .bar { gap: 12px; }
+    .logo span { font-size: 20px; white-space: nowrap; }
+    .ask { display: none; }
+    .theme { margin-inline-start: auto; }
+    .er { padding: 8px 14px; }
     .nudge { bottom: 92px; inset-inline-end: 24px; border-radius: 16px 16px 4px 16px; }
     .hero .wrap, .book .wrap, .visit .wrap { grid-template-columns: 1fr; gap: 40px; }
     .hero { padding-top: 28px; }
@@ -318,7 +366,8 @@
     .float.two { inset-inline-end: 12px; top: 16px; }
     .stats ul { grid-template-columns: repeat(2, 1fr); row-gap: 32px; }
     .stats li:nth-child(3) { border: none; padding: 0; }
-    .grid { grid-template-columns: repeat(2, 1fr); }
+    .grid, .docs { grid-template-columns: repeat(2, 1fr); }
+    .topbar { display: none; }
     footer .cols { grid-template-columns: 1fr; }
     .panel { inset: 0; width: 100%; height: 100%; border-radius: 0; }
   }
@@ -326,11 +375,19 @@
 </head>
 <body>
 <a class="skip" href="#top">تخطّى للمحتوى</a>
+<div class="topbar">
+  <div class="wrap">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11a3 3 0 1 0 0 -6a3 3 0 0 0 0 6z" transform="translate(0 1)"/><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"/></svg>45 شارع عباس العقاد، مدينة نصر</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0 -18z"/><path d="M12 7v5l3 3"/></svg>العيادات من 9 الصبح لـ 10 بالليل</span>
+    <span class="end"><a href="https://wa.me/201001234567">واتساب 01001234567</a></span>
+  </div>
+</div>
 <header id="header">
   <div class="wrap bar">
     <a class="logo" href="#top"><i class="drop" aria-hidden="true"></i><span>مستشفى الندى</span></a>
     <nav aria-label="القائمة">
       <a href="#clinics">العيادات</a>
+      <a href="#doctors">الدكاترة</a>
       <a href="#book">الحجز</a>
       <a href="#visit">المواعيد والعنوان</a>
     </nav>
@@ -389,6 +446,23 @@
         <article class="clinic reveal" style="--d:.06s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21l3.5 -3.5"/><path d="M13 19l-2 -2"/><path d="M3 7l3.5 -3.5"/><path d="M5 5l2 2"/><path d="M7 9l8 8"/><path d="M9 7l8 8"/></svg><h3>العظام</h3><p>الكسور وآلام المفاصل</p></article>
         <article class="clinic reveal" style="--d:.12s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1.5 3 -6 5 -6 10a6 6 0 0 0 12 0c0 -5 -4.5 -7 -6 -10z"/><path d="M10 14a2 2 0 0 0 2 2"/></svg><h3>الجلدية</h3><p>مشاكل البشرة والشعر</p></article>
         <article class="clinic reveal" style="--d:.18s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 9h4"/><path d="M10 3v6l-4 11a1 1 0 0 0 1 1h10a1 1 0 0 0 1 -1l-4 -11v-6"/></svg><h3>الأشعة والتحاليل</h3><p>النتايج في نفس اليوم</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="doctors" id="doctors">
+    <div class="wrap">
+      <h2 class="title reveal">دكاترتنا</h2>
+      <p class="lead reveal" style="--d:.08s">المواعيد ممكن تتغير في الإجازات الرسمية، ولو الدكتور اعتذر هنبعتلك رسالة قبلها بيوم.</p>
+      <div class="docs">
+        <article class="doc reveal"><span class="avatar" aria-hidden="true">أ</span><h3>د. أحمد سامي</h3><span class="spec">الأسنان</span><span class="days">السبت والاتنين والأربع<br>10 ص لـ 4 م</span><button type="button" data-ask="مواعيد د. أحمد سامي إمتى؟">اسأل ندى عن مواعيده</button></article>
+        <article class="doc reveal" style="--d:0.06s"><span class="avatar" aria-hidden="true">م</span><h3>د. منى خليل</h3><span class="spec">تقويم الأسنان</span><span class="days">الحد والتلات<br>5 م لـ 9 م</span><button type="button" data-ask="مواعيد د. منى خليل إمتى؟">اسأل ندى عن مواعيدها</button></article>
+        <article class="doc reveal" style="--d:0.12s"><span class="avatar" aria-hidden="true">ك</span><h3>د. كريم فؤاد</h3><span class="spec">الباطنة</span><span class="days">كل يوم ما عدا الجمعة<br>9 ص لـ 2 ظ</span><button type="button" data-ask="مواعيد د. كريم فؤاد إمتى؟">اسأل ندى عن مواعيده</button></article>
+        <article class="doc reveal" style="--d:0.18s"><span class="avatar" aria-hidden="true">س</span><h3>د. سارة نبيل</h3><span class="spec">الأطفال وحديثي الولادة</span><span class="days">السبت والتلات والخميس<br>4 م لـ 10 م</span><button type="button" data-ask="مواعيد د. سارة نبيل إمتى؟">اسأل ندى عن مواعيدها</button></article>
+        <article class="doc reveal"><span class="avatar" aria-hidden="true">ه</span><h3>د. هشام رضا</h3><span class="spec">استشاري القلب</span><span class="days">الاتنين والخميس<br>6 م لـ 10 م</span><button type="button" data-ask="مواعيد د. هشام رضا إمتى؟">اسأل ندى عن مواعيده</button></article>
+        <article class="doc reveal" style="--d:0.06s"><span class="avatar" aria-hidden="true">ر</span><h3>د. ريهام عادل</h3><span class="spec">النسا والتوليد</span><span class="days">السبت والحد والأربع<br>12 ظ لـ 6 م</span><button type="button" data-ask="مواعيد د. ريهام عادل إمتى؟">اسأل ندى عن مواعيدها</button></article>
+        <article class="doc reveal" style="--d:0.12s"><span class="avatar" aria-hidden="true">ع</span><h3>د. عمرو جلال</h3><span class="spec">العظام</span><span class="days">الحد والتلات والخميس<br>3 م لـ 9 م</span><button type="button" data-ask="مواعيد د. عمرو جلال إمتى؟">اسأل ندى عن مواعيده</button></article>
+        <article class="doc reveal" style="--d:0.18s"><span class="avatar" aria-hidden="true">ن</span><h3>د. نهى مصطفى</h3><span class="spec">الجلدية</span><span class="days">الاتنين والأربع<br>5 م لـ 10 م</span><button type="button" data-ask="مواعيد د. نهى مصطفى إمتى؟">اسأل ندى عن مواعيدها</button></article>
       </div>
     </div>
   </section>
@@ -456,7 +530,7 @@
         <p style="margin-top:12px;max-width:36ch">مستشفى خاص في مدينة نصر من سنة 2012.</p>
       </div>
       <div><h4>تواصل</h4><a href="tel:19555">الخط الساخن 19555</a><a href="https://wa.me/201001234567">واتساب 01001234567</a></div>
-      <div><h4>الأقسام</h4><a href="#clinics">العيادات</a><a href="#book">الحجز</a><a href="#visit">المواعيد</a></div>
+      <div><h4>الأقسام</h4><a href="#clinics">العيادات</a><a href="#doctors">الدكاترة</a><a href="#book">الحجز</a><a href="#visit">المواعيد</a></div>
     </div>
     <div class="copy">© 2026 مستشفى الندى. موقع تجريبي لمشروع تعليمي.</div>
   </div>
@@ -464,17 +538,18 @@
 
 <!-- ندى -->
 <button class="launcher" id="launcher" type="button" aria-expanded="false" aria-controls="panel">
-  <span class="face"><i></i></span>اسأل ندى
+  <span class="face"><i></i></span>اسأل ندى<span class="dot" aria-hidden="true"></span>
 </button>
 <div class="nudge" id="nudge" aria-hidden="true">محتاج مساعدة؟ اسأل ندى</div>
 
 <section class="panel" id="panel" hidden aria-label="شات ندى">
   <div class="panel-head">
     <span class="face"><i></i></span>
-    <div class="who"><b>ندى</b><small>مساعدة مستشفى الندى</small></div>
+    <div class="who"><b>ندى</b><small>متاحة 24 ساعة</small></div>
     <button class="close" id="close" type="button" aria-label="اقفل الشات">×</button>
   </div>
   <div class="log" id="log" aria-live="polite">
+    <div class="day-sep">النهارده</div>
     <div class="msg bot">أهلاً بحضرتك في مستشفى الندى. أنا ندى، أقدر أساعد حضرتك في إيه؟</div>
   </div>
   <div class="suggest" id="suggest">
@@ -579,7 +654,7 @@
   }, 3500);
 
   function openNada() {
-    clearTimeout(nudgeTimer); nudge.classList.remove("show");
+    clearTimeout(nudgeTimer); nudge.classList.remove("show"); launcher.classList.add("seen");
     panel.hidden = false; launcher.setAttribute("aria-expanded", "true"); input.focus();
   }
   function closeNada() { panel.hidden = true; launcher.setAttribute("aria-expanded", "false"); launcher.focus(); }
@@ -591,12 +666,19 @@
   function refreshSend() { send.disabled = busy || !input.value.trim(); }
   input.addEventListener("input", () => { refreshSend(); input.style.height = "auto"; input.style.height = input.scrollHeight + "px"; });
 
+  const clock = () => new Date().toLocaleTimeString("ar-EG-u-nu-latn", { hour: "numeric", minute: "2-digit" });
+  function stamp(div) {
+    const t = document.createElement("time"); t.textContent = clock(); div.appendChild(t);
+  }
+  function setText(div, text) { div.textContent = text; stamp(div); }
   function addMessage(text, who) {
     const div = document.createElement("div");
-    div.className = "msg " + who; div.textContent = text;
+    div.className = "msg " + who;
+    if (text) setText(div, text);
     log.appendChild(div); log.scrollTop = log.scrollHeight;
     return div;
   }
+  stamp(log.querySelector(".msg.bot"));
 
   async function ask(message) {
     if (suggest.isConnected) suggest.remove();
@@ -608,11 +690,11 @@
       const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message, history, session_id: sessionId }) });
       if (!res.ok) throw new Error();
       const data = await res.json();
-      waiting.textContent = data.reply.trim();
+      setText(waiting, data.reply.trim());
       history.push({ role: "user", text: message }, { role: "model", text: data.reply });
     } catch {
       waiting.classList.add("error");
-      waiting.textContent = "الرسالة موصلتش. اتأكد إن السيرفر شغّال وجرب تاني.";
+      setText(waiting, "الرسالة موصلتش. اتأكد إن السيرفر شغّال وجرب تاني.");
     } finally {
       busy = false; refreshSend(); input.focus(); log.scrollTop = log.scrollHeight;
     }
@@ -627,6 +709,10 @@
   });
   input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
   suggest.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => ask(b.textContent)));
+  document.querySelectorAll("[data-ask]").forEach((b) => b.addEventListener("click", () => {
+    openNada();
+    if (!busy) ask(b.dataset.ask);
+  }));
 
   /* رفع الملفات */
   const attach = document.getElementById("attach");
@@ -647,10 +733,10 @@
       const res = await fetch("/api/upload", { method: "POST", body });
       const data = await res.json();
       if (!res.ok) throw new Error(data.detail || "حصلت مشكلة وأنا بقرا الملف.");
-      waiting.textContent = `خلاص قريت "${data.filename}". اسألني فيه أي حاجة. الملف ده محدش يشوفه غيرك، وهيتمسح لما تقفل الصفحة.`;
+      setText(waiting, `خلاص قريت "${data.filename}". اسألني فيه أي حاجة. الملف ده محدش يشوفه غيرك، وهيتمسح لما تقفل الصفحة.`);
     } catch (err) {
       waiting.classList.add("error");
-      waiting.textContent = err.message;
+      setText(waiting, err.message);
     } finally {
       busy = false; refreshSend(); attach.disabled = false; input.focus();
     }
