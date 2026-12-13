@@ -1,14 +1,12 @@
 # Nada — Arabic RAG Receptionist for a Hospital
 
-**Nada (ندى)** is a retrieval-augmented chatbot that answers patients' questions in **Egyptian Arabic**, using only the hospital's own documents. It runs as a chat widget on a hospital website, cites nothing it can't find, and tells the patient to call the hotline when the answer isn't in the documents.
+**Nada (ندى)** is a retrieval-augmented chatbot that answers patients' questions in **Egyptian Arabic**, using only the hospital's own documents. It runs as a chat widget on a hospital website, does not make up facts that are missing from the documents, and tells the patient to call the hotline when the answer isn't in the documents.
 
 > مساعدة ذكية لمستشفى بترد على المرضى بالعامية المصرية، من ملفات المستشفى بس.
 
 The hospital ("Al Nada Hospital"), its prices and its doctors are **fictional**. This is a learning and portfolio project.
 
-<!-- TODO: add assets/demo.png (site with the chat open) and uncomment:
-![Nada chat widget on the hospital website](assets/demo.png)
--->
+![Nada chat widget on the hospital website, dark mode](assets/demo.png)
 
 ---
 
@@ -18,7 +16,7 @@ The hospital ("Al Nada Hospital"), its prices and its doctors are **fictional**.
 - **Understands Egyptian dialect.** Patients write "الركنه بكام" while the guide says "الجراج". A HyDE step bridges that gap (see results below).
 - **Combines facts across files.** "How much is a cardiology consultant visit?" needs the base price from one file and the consultant surcharge from another; Nada returns 650 EGP.
 - **Lets patients upload their own files**, isolated per chat session and deleted when the page closes.
-- **Handles small talk and safety.** Greetings get a natural reply without retrieval; no diagnoses or medication advice; emergency symptoms are routed to the ER.
+- **Handles small talk and safety.** Greetings get a natural reply instead of a search result; no diagnoses or medication advice; emergency symptoms are routed to the ER.
 - **Degrades gracefully.** Gemini calls retry with exponential backoff; if they still fail, the patient gets a polite message with the hotline instead of an error.
 
 ## Architecture
