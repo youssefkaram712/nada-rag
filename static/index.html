@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 3C16 3 6 14 6 20a10 10 0 0 0 20 0C26 14 16 3 16 3z%27 fill=%27%231F7A6D%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
   (function () {
     let saved = null;
@@ -18,6 +18,8 @@
 </script>
 <style>
   :root {
+    --display: "Alexandria", "Readex Pro", system-ui, sans-serif;
+    --text: "Readex Pro", system-ui, sans-serif;
     --dew: #F2F7F5;
     --mist: #DDEBE5;
     --pine: #12332C;
@@ -50,9 +52,10 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+    font-family: var(--text);
     background: var(--dew); color: var(--pine);
-    font-size: 17px; line-height: 1.75;
+    font-size: 17px; line-height: 1.8;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   }
   a { color: inherit; }
   img { display: block; max-width: 100%; }
@@ -60,9 +63,13 @@
   .skip:focus { top: 12px; }
   :focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
   .wrap { max-width: 1180px; margin-inline: auto; padding-inline: 32px; }
-  .kufi { font-family: "Reem Kufi", sans-serif; }
+  .kufi { font-family: var(--display); }
   section { scroll-margin-top: 90px; }
-  h2.title { font-family: "Reem Kufi", sans-serif; font-weight: 500; font-size: clamp(32px, 4vw, 44px); line-height: 1.2; }
+  h2.title { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.3; text-wrap: balance; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, .lead { text-wrap: pretty; }
+  ::selection { background: var(--leaf); color: #fff; }
+  input, textarea, select { caret-color: var(--leaf); accent-color: var(--leaf); }
   .lead { color: var(--pine-soft); font-size: 19px; max-width: 52ch; margin-top: 12px; }
 
   /* ---------- حركة الظهور ---------- */
@@ -86,7 +93,7 @@
   header.scrolled .bar { height: 64px; }
   .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
   .drop { width: 18px; height: 18px; background: var(--leaf); border-radius: 50% 0 50% 50%; transform: rotate(-45deg); display: inline-block; flex: none; }
-  .logo span { font-family: "Reem Kufi", sans-serif; font-weight: 700; font-size: 24px; }
+  .logo span { font-family: var(--display); font-weight: 700; font-size: 22px; }
   nav { display: flex; gap: 28px; }
   nav a { text-decoration: none; color: var(--pine-soft); font-weight: 500; position: relative; }
   nav a::after { content: ""; position: absolute; inset-inline: 0; bottom: -4px; height: 2px; background: var(--leaf); transform: scaleX(0); transition: transform .3s var(--ease); }
@@ -116,7 +123,7 @@
 
   /* ---------- الشريط العلوي ---------- */
   .topbar { background: var(--deep); color: rgba(255,255,255,.78); font-size: 14px; }
-  .topbar .wrap { display: flex; align-items: center; gap: 28px; height: 38px; }
+  .topbar .wrap { display: flex; align-items: center; gap: 28px; padding-block: 9px; line-height: 1.5; }
   .topbar span { display: inline-flex; align-items: center; gap: 7px; }
   .topbar svg { width: 15px; height: 15px; opacity: .8; }
   .topbar a { text-decoration: none; color: #fff; }
@@ -125,7 +132,7 @@
   /* ---------- الهيرو ---------- */
   .hero { padding: 56px 0 96px; }
   .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
-  .hero h1 { font-family: "Reem Kufi", sans-serif; font-weight: 700; font-size: clamp(46px, 6vw, 82px); line-height: 1.08; }
+  .hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(42px, 5.4vw, 72px); line-height: 1.22; }
   .hero p { margin-top: 22px; font-size: 20px; color: var(--pine-soft); max-width: 44ch; }
   .actions { margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap; }
   .btn {
@@ -137,7 +144,8 @@
   .btn:disabled { opacity: .5; cursor: default; transform: none; }
   .btn.primary { background: var(--deep); color: #fff; }
   [data-theme="dark"] .btn.primary { background: var(--leaf); }
-  .btn.primary:hover { background: var(--leaf-deep); color: var(--deep); }
+  .btn.primary:hover { background: var(--leaf-deep); color: #fff; }
+  [data-theme="dark"] .btn.primary:hover { color: var(--deep); }
   .btn.ghost { background: transparent; color: var(--leaf-deep); border-color: var(--leaf); }
   .btn.ghost:hover { background: var(--mist); }
 
@@ -173,7 +181,7 @@
   .stats ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
   .stats li { border-inline-start: 1px solid rgba(255,255,255,.18); padding-inline-start: 24px; }
   .stats li:first-child { border: none; padding: 0; }
-  .stats .num { font-variant-numeric: tabular-nums; font-family: "Reem Kufi", sans-serif; font-size: 54px; line-height: 1.1; color: #9FE1CB; }
+  .stats .num { font-variant-numeric: tabular-nums; font-family: var(--display); font-size: 54px; line-height: 1.1; color: #9FE1CB; }
   .stats .lbl { opacity: .8; }
 
   /* ---------- العيادات ---------- */
@@ -199,7 +207,7 @@
   .doc:hover { border-color: var(--leaf); }
   .avatar {
     width: 64px; height: 64px; border-radius: 50%; margin-bottom: 14px;
-    display: grid; place-items: center; font-family: "Reem Kufi", sans-serif; font-size: 24px;
+    display: grid; place-items: center; font-family: var(--display); font-size: 24px;
     background: var(--mist); color: var(--leaf-deep);
   }
   .doc:nth-child(3n+2) .avatar { background: #E6EEF7; color: #2C5A8A; }
@@ -207,7 +215,6 @@
   [data-theme="dark"] .doc .avatar { background: var(--mist); color: var(--leaf-deep); }
   .doc h3 { font-size: 18px; font-weight: 600; line-height: 1.4; }
   .doc .spec { color: var(--leaf-deep); font-size: 15px; font-weight: 500; }
-  .doc .days { color: var(--pine-soft); font-size: 14px; line-height: 1.6; margin-top: 8px; }
   .doc button {
     margin-top: 16px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
     background: transparent; color: var(--leaf-deep); border: 1px solid var(--mist);
@@ -222,7 +229,7 @@
   .steps { list-style: none; counter-reset: s; display: grid; gap: 28px; }
   .steps li { counter-increment: s; display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: start; }
   .steps li::before {
-    content: counter(s); font-family: "Reem Kufi", sans-serif; font-size: 24px;
+    content: counter(s); font-family: var(--display); font-size: 24px;
     width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
     background: var(--dew); border: 1px solid var(--mist); color: var(--leaf-deep);
   }
@@ -236,7 +243,7 @@
     background: var(--dew); border: 1px solid var(--mist); border-radius: 24px;
     padding: 32px; display: grid; gap: 16px;
   }
-  .bookform h3 { font-family: "Reem Kufi", sans-serif; font-weight: 500; font-size: 26px; }
+  .bookform h3 { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.4; }
   .bookform label { display: grid; gap: 6px; font-weight: 500; font-size: 15px; }
   .bookform input, .bookform select {
     font: inherit; font-size: 16px; color: var(--pine); background: var(--paper);
@@ -301,7 +308,7 @@
   .panel-head .face { background: var(--leaf); }
   .panel-head .face i { background: #fff; }
   .who { line-height: 1.3; }
-  .who b { font-family: "Reem Kufi", sans-serif; font-size: 19px; font-weight: 500; }
+  .who b { font-family: var(--display); font-size: 18px; font-weight: 600; }
   .who small { display: block; font-size: 13px; opacity: .8; }
   .who small::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #6FE3B5; margin-inline-end: 6px; vertical-align: middle; }
   .close { margin-inline-start: auto; background: transparent; border: none; color: #fff; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 22px; line-height: 1; }
@@ -346,9 +353,6 @@
   .send:disabled { background: var(--pine-soft); opacity: .45; cursor: default; }
   .send svg { width: 20px; height: 20px; transform: scaleX(-1); }
 
-  @media (max-width: 560px) {
-    .docs { grid-template-columns: 1fr; }
-  }
   @media (max-width: 960px) {
     nav { display: none; }
     .wrap { padding-inline: 20px; }
@@ -370,6 +374,14 @@
     .topbar { display: none; }
     footer .cols { grid-template-columns: 1fr; }
     .panel { inset: 0; width: 100%; height: 100%; border-radius: 0; }
+  }
+  @media (max-width: 560px) {
+    .docs { grid-template-columns: 1fr; gap: 10px; }
+    .doc { grid-template-columns: 52px 1fr auto; grid-template-rows: auto auto; column-gap: 14px; row-gap: 0; align-items: center; padding: 14px 16px; }
+    .doc .avatar { grid-row: 1 / 3; width: 52px; height: 52px; margin: 0; font-size: 20px; }
+    .doc h3 { font-size: 17px; }
+    .doc .spec { font-size: 14px; grid-column: 2; }
+    .doc button { grid-column: 3; grid-row: 1 / 3; margin: 0; padding: 7px 10px; font-size: 13px; max-width: 110px; }
   }
 </style>
 </head>
@@ -453,16 +465,16 @@
   <section class="doctors" id="doctors">
     <div class="wrap">
       <h2 class="title reveal">دكاترتنا</h2>
-      <p class="lead reveal" style="--d:.08s">المواعيد ممكن تتغير في الإجازات الرسمية، ولو الدكتور اعتذر هنبعتلك رسالة قبلها بيوم.</p>
+      <p class="lead reveal" style="--d:.08s">عايز تعرف مواعيد دكتور؟ اسأل ندى وهي تقولك.</p>
       <div class="docs">
-        <article class="doc reveal"><span class="avatar" aria-hidden="true">أ</span><h3>د. أحمد سامي</h3><span class="spec">الأسنان</span><span class="days">السبت والاتنين والأربع<br>10 ص لـ 4 م</span><button type="button" data-ask="مواعيد د. أحمد سامي إمتى؟">اسأل ندى عن مواعيده</button></article>
-        <article class="doc reveal" style="--d:0.06s"><span class="avatar" aria-hidden="true">م</span><h3>د. منى خليل</h3><span class="spec">تقويم الأسنان</span><span class="days">الحد والتلات<br>5 م لـ 9 م</span><button type="button" data-ask="مواعيد د. منى خليل إمتى؟">اسأل ندى عن مواعيدها</button></article>
-        <article class="doc reveal" style="--d:0.12s"><span class="avatar" aria-hidden="true">ك</span><h3>د. كريم فؤاد</h3><span class="spec">الباطنة</span><span class="days">كل يوم ما عدا الجمعة<br>9 ص لـ 2 ظ</span><button type="button" data-ask="مواعيد د. كريم فؤاد إمتى؟">اسأل ندى عن مواعيده</button></article>
-        <article class="doc reveal" style="--d:0.18s"><span class="avatar" aria-hidden="true">س</span><h3>د. سارة نبيل</h3><span class="spec">الأطفال وحديثي الولادة</span><span class="days">السبت والتلات والخميس<br>4 م لـ 10 م</span><button type="button" data-ask="مواعيد د. سارة نبيل إمتى؟">اسأل ندى عن مواعيدها</button></article>
-        <article class="doc reveal"><span class="avatar" aria-hidden="true">ه</span><h3>د. هشام رضا</h3><span class="spec">استشاري القلب</span><span class="days">الاتنين والخميس<br>6 م لـ 10 م</span><button type="button" data-ask="مواعيد د. هشام رضا إمتى؟">اسأل ندى عن مواعيده</button></article>
-        <article class="doc reveal" style="--d:0.06s"><span class="avatar" aria-hidden="true">ر</span><h3>د. ريهام عادل</h3><span class="spec">النسا والتوليد</span><span class="days">السبت والحد والأربع<br>12 ظ لـ 6 م</span><button type="button" data-ask="مواعيد د. ريهام عادل إمتى؟">اسأل ندى عن مواعيدها</button></article>
-        <article class="doc reveal" style="--d:0.12s"><span class="avatar" aria-hidden="true">ع</span><h3>د. عمرو جلال</h3><span class="spec">العظام</span><span class="days">الحد والتلات والخميس<br>3 م لـ 9 م</span><button type="button" data-ask="مواعيد د. عمرو جلال إمتى؟">اسأل ندى عن مواعيده</button></article>
-        <article class="doc reveal" style="--d:0.18s"><span class="avatar" aria-hidden="true">ن</span><h3>د. نهى مصطفى</h3><span class="spec">الجلدية</span><span class="days">الاتنين والأربع<br>5 م لـ 10 م</span><button type="button" data-ask="مواعيد د. نهى مصطفى إمتى؟">اسأل ندى عن مواعيدها</button></article>
+        <article class="doc reveal"><span class="avatar" aria-hidden="true">أ</span><h3>د. أحمد سامي</h3><span class="spec">الأسنان</span><button type="button" data-ask="مواعيد د. أحمد سامي إمتى؟">اسأل ندى عن مواعيده</button></article>
+        <article class="doc reveal" style="--d:0.06s"><span class="avatar" aria-hidden="true">م</span><h3>د. منى خليل</h3><span class="spec">تقويم الأسنان</span><button type="button" data-ask="مواعيد د. منى خليل إمتى؟">اسأل ندى عن مواعيدها</button></article>
+        <article class="doc reveal" style="--d:0.12s"><span class="avatar" aria-hidden="true">ك</span><h3>د. كريم فؤاد</h3><span class="spec">الباطنة</span><button type="button" data-ask="مواعيد د. كريم فؤاد إمتى؟">اسأل ندى عن مواعيده</button></article>
+        <article class="doc reveal" style="--d:0.18s"><span class="avatar" aria-hidden="true">س</span><h3>د. سارة نبيل</h3><span class="spec">الأطفال وحديثي الولادة</span><button type="button" data-ask="مواعيد د. سارة نبيل إمتى؟">اسأل ندى عن مواعيدها</button></article>
+        <article class="doc reveal"><span class="avatar" aria-hidden="true">ه</span><h3>د. هشام رضا</h3><span class="spec">استشاري القلب</span><button type="button" data-ask="مواعيد د. هشام رضا إمتى؟">اسأل ندى عن مواعيده</button></article>
+        <article class="doc reveal" style="--d:0.06s"><span class="avatar" aria-hidden="true">ر</span><h3>د. ريهام عادل</h3><span class="spec">النسا والتوليد</span><button type="button" data-ask="مواعيد د. ريهام عادل إمتى؟">اسأل ندى عن مواعيدها</button></article>
+        <article class="doc reveal" style="--d:0.12s"><span class="avatar" aria-hidden="true">ع</span><h3>د. عمرو جلال</h3><span class="spec">العظام</span><button type="button" data-ask="مواعيد د. عمرو جلال إمتى؟">اسأل ندى عن مواعيده</button></article>
+        <article class="doc reveal" style="--d:0.18s"><span class="avatar" aria-hidden="true">ن</span><h3>د. نهى مصطفى</h3><span class="spec">الجلدية</span><button type="button" data-ask="مواعيد د. نهى مصطفى إمتى؟">اسأل ندى عن مواعيدها</button></article>
       </div>
     </div>
   </section>
